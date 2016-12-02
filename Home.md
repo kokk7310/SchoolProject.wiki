@@ -1,5 +1,5 @@
 ## SchoolProject
-1.학년/학기별 이수 총 학점
+### 1.학년/학기별 이수 총 학점
 <pre><code>
 ### SchoolController.class
 
@@ -49,7 +49,44 @@ public class SchoolMapper implements RowMapper<School>{
 
 }
 </code></pre>
-위 코드는 학년/학기별 이수 총 학점을 출력가 위한 코드입니다. SchoolDAO에서 Database에 접근한 후 SchoolMapper클래스를 통하여 
+위 코드는 학년/학기별 이수 총 학점을 출력하기 위한 코드입니다. SchoolDAO에서 Database에 접근한 후 SchoolMapper클래스를 통하여 
 결과 값을 받아옵니다.그리고 SchoolController클래스에서 List 객체로 받아온후 model에 저장합니다.
-####등록한 아이디와 비밀번호를 Map에 저장한 후 그 값을 가져와서 로그인한 정보와 같은지 비교 하는 부분이다.####
+
 ----------------------------------------------------------------------------------------------
+
+### 2.수강신청
+<pre><code>
+### SchoolController.class
+
+@RequestMapping("/applySubject")  //수강 신청
+public String applySubject(Model model,School school){
+	schoolService.setApplySubject_service(school);
+	return "successApply";
+}
+
+
+### SchoolService.class
+
+public boolean setApplySubject_service(School school){  //수강신청
+	return schoolDAO.setApplySubject_dao(school);
+}
+
+
+### SchoolDAO.class
+public Boolean setApplySubject_dao(School school){
+	String sqlStatement ="INSERT INTO school 
+                                (`year`,`semester`,`subject`,`subjectcode`,`partition`,`score`) VALUES(?,?,?,?,?,?)";
+			
+	int year=2017;
+	int semester=1;
+	int score=school.getScore();
+	String subject=school.getSubject();
+	String subjectcode=school.getSubjectCode();
+	String partition=school.getPartition();
+	return (jdbcTemplateObject.update(sqlStatement,new Object[]   
+                                              {year,semester,subject,subjectcode,partition,score})==1);
+			
+}
+</code></pre>
+위 코드는 수강신청을 하기 위한 코드입니다. SchoolController클래스에서 웹페이지에서 submit한 데이터를 School객체에 값을 저장합니다.
+그리고 그 객체를 SchoolDAO클래스에서 그 값을 jdbcTemplateObject.update()함수를 통해서 Database에 주입해줍니다.

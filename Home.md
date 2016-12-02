@@ -25,7 +25,7 @@ public List<School> getTotalScore(){  //학기별 이수 학점 조회
 public List getTotalScore(){  //학기별 이수 학점 조회
 	String sqlStatement="SELECT  year, semester,sum(score) 'score'FROM school GROUP BY year, semester";
 		
-	return jdbcTemplateObject.query(sqlStatement,new SchoolMapper());
+	return jdbcTemplateObject.query(sqlStatement,new SchoolMapper()); // database에 통해 나온 결과값 리턴
 }
 
 
@@ -83,7 +83,7 @@ public Boolean setApplySubject_dao(School school){
 	String subject=school.getSubject();
 	String subjectcode=school.getSubjectCode();
 	String partition=school.getPartition();
-	return (jdbcTemplateObject.update(sqlStatement,new Object[]   
+	return (jdbcTemplateObject.update(sqlStatement,new Object[]  // database에 데이터 주입 
                                               {year,semester,subject,subjectcode,partition,score})==1);
 			
 }

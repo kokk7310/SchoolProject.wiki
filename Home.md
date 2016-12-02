@@ -1,1 +1,1 @@
-Welcome to the SchoolProject wiki!
+## SchoolProject
